@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Virtual: Diseña y Construye 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700;800&family=Open+Sans:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'League Spartan', sans-serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 150px;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(4, 1fr);
+                grid-template-rows: repeat(2, 250px);
+            }
+        }
+
+        .bento-item-large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .bento-item-wide {
+            grid-column: span 2;
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(to right, #F97316, #FB923C);
+        }
+    </style>
+    <!-- Chosen Palette: Blue Deep #1E3A8A, Vibrant Orange #F97316, White/Slate -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: Immediate hook with 2026 Virtual Context.
+         2. Interactive Gallery (Bento): Visual evidence of success.
+         3. Data/Impact Section: Chart.js to justify the methodology scientifically.
+         4. Syllabus Interaction: Accordion/Cards to show the 'Capacities' covered.
+         5. Registration Form: Lead capture.
+         Why: Teachers need to see both the *result* (photos) and the *pedagogical value* (data/syllabus) to buy in.
+    -->
+    <!-- Visualization & Content Choices:
+         - Chart.js Bar Chart: To compare student engagement/success in Traditional vs. Scaffolding methods.
+         - Bento Grid: To display images dynamically without clutter.
+         - Icons: FontAwesome for visual cues (No SVG).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <!-- LOGO INTEGRADO: Usamos mix-blend-multiply para "ocultar" el fondo blanco del logo -->
+                    <img src="https://drive.google.com/thumbnail?id=1sN1n-CLdrI-hkIw2FQd8lHTPMNDqf9eq&sz=w500" 
+                         alt="Logo Docente Innovador" 
+                         class="h-14 w-auto mr-3 object-contain mix-blend-multiply hover:scale-105 transition-transform duration-300">
+                    
+                    <span class="brand-font text-2xl font-bold text-blue-900 hidden sm:block">DOCENTE<span class="text-orange-500">INNOVADOR</span></span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#galeria" class="text-slate-600 hover:text-blue-900 font-semibold text-sm hidden md:block">Experiencias</a>
+                    <a href="#detalles" class="text-slate-600 hover:text-blue-900 font-semibold text-sm hidden md:block">Detalles</a>
+                    <button onclick="window.open('https://forms.gle/NQg2gnqD1qaz6d8T9', '_blank')" class="bg-blue-900 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-blue-800 transition shadow-lg">
+                        Pre-inscribirme
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative bg-blue-900 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="text-center">
+                <div class="inline-flex items-center bg-blue-800 rounded-full px-4 py-1 mb-6 border border-blue-700 shadow-sm">
+                    <span class="flex h-2 w-2 relative mr-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
+                    </span>
+                    <span class="text-blue-100 text-xs font-bold tracking-wider uppercase">Nueva Edición Virtual 2026</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight max-w-5xl mx-auto">
+                    CONSTRUYE ANDAMIAJE PARA CADA CAPACIDAD DE LA COMPETENCIA <br/>
+                    <span class="text-orange-500">DISEÑA Y CONSTRUYE</span>
+                </h1>
+                
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-blue-100">
+                    Deja de teorizar y comienza a prototipar. Un taller 100% práctico donde aprenderás a guiar a tus estudiantes desde la idea hasta el prototipo funcional, sin importar la distancia.
+                </p>
+
+                <div class="mt-10 flex justify-center gap-4">
+                    <button onclick="scrollToSection('galeria')" class="px-8 py-4 border border-white text-white rounded-lg font-bold hover:bg-white hover:text-blue-900 transition flex items-center">
+                        <i class="fa-solid fa-images mr-2"></i> Ver Evidencias
+                    </button>
+                    <button onclick="window.open('https://forms.gle/NQg2gnqD1qaz6d8T9', '_blank')" class="px-8 py-4 bg-orange-500 text-white rounded-lg font-bold hover:bg-orange-600 transition shadow-lg shadow-orange-500/30 flex items-center">
+                        Quiero mi Cupo <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Intro Section -->
+    <div class="bg-white py-12 border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">¿Por qué fallan los proyectos escolares?</h2>
+            <p class="text-slate-600 text-lg">
+                La mayoría de docentes se saltan la etapa crucial: <strong>El Andamiaje</strong>. Sin soportes conceptuales y procedimentales, los estudiantes se frustran. En este aplicativo web exploraremos cómo este taller soluciona ese vacío mediante evidencia visual y datos reales.
+            </p>
+        </div>
+    </div>
+
+    <!-- Bento Grid Gallery Section -->
+    <div id="galeria" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Galería de Experiencias Reales</h2>
+                <p class="text-slate-500 mt-2">Fotos de talleres anteriores. Todo esto ahora adaptado al entorno virtual.</p>
+            </div>
+
+            <!-- Interactive Bento Grid -->
+            <!-- NOTA: Las imágenes ahora se cargan desde el script al final de la página -->
+            <div class="bento-grid">
+                <!-- Large Item -->
+                <div class="bento-item-large relative group overflow-hidden rounded-2xl cursor-pointer shadow-lg" onclick="showImageDetails('foto1')">
+                    <img id="img-foto1" src="" alt="Trabajo colaborativo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/90 via-transparent to-transparent opacity-100">
+                        <div class="absolute bottom-0 left-0 p-6 text-white">
+                            <span class="bg-orange-500 text-xs font-bold px-2 py-1 rounded mb-2 inline-block">CLAVE DEL ÉXITO</span>
+                            <h3 class="text-2xl font-bold">Trabajo Colaborativo</h3>
+                            <p class="text-sm text-blue-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mt-2">
+                                Docentes diseñando estructuras complejas en equipo. Haz clic para ver detalle.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Small Item 1 -->
+                <div class="relative group overflow-hidden rounded-2xl cursor-pointer shadow-md" onclick="showImageDetails('foto2')">
+                    <img id="img-foto2" src="" alt="Planos y diseño" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                        <i class="fa-solid fa-pen-ruler text-white text-3xl opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0"></i>
+                    </div>
+                </div>
+
+                <!-- Small Item 2 -->
+                <div class="relative group overflow-hidden rounded-2xl cursor-pointer shadow-md" onclick="showImageDetails('foto3')">
+                    <img id="img-foto3" src="" alt="Materiales" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                         <i class="fa-solid fa-toolbox text-white text-3xl opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0"></i>
+                    </div>
+                </div>
+
+                <!-- Wide Item -->
+                <div class="bento-item-wide relative group overflow-hidden rounded-2xl cursor-pointer shadow-lg" onclick="showImageDetails('foto4')">
+                    <img id="img-foto4" src="" alt="Resultado Final" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur px-4 py-2 rounded-lg shadow-sm">
+                        <p class="text-sm font-bold text-blue-900"><i class="fa-solid fa-check-circle text-green-500 mr-1"></i> Prototipo Validado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data & Syllabus Section -->
+    <div id="detalles" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12">
+                
+                <!-- Left: Course Details (Replaces Chart) -->
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6">Detalles del Curso</h3>
+                    <p class="text-slate-600 mb-8 text-sm">
+                        Información oficial para la cohorte de Enero 2026.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <!-- Duración -->
+                        <div class="flex items-start bg-slate-50 p-4 rounded-xl border border-slate-100 hover:border-orange-200 transition">
+                            <div class="bg-blue-100 p-3 rounded-lg text-blue-600 mr-4 shrink-0">
+                                <i class="fa-regular fa-calendar-check text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-700">Inicio y Horario</h4>
+                                <div class="text-slate-600 text-sm mt-1 space-y-1">
+                                    <p><strong class="text-blue-900">Inicio:</strong> 21 de ENERO</p>
+                                    <p><strong>Días:</strong> Lunes, Miércoles y Viernes</p>
+                                    <p><strong>Hora:</strong> 6:00 PM - 8:00 PM</p>
+                                    <p class="text-xs text-slate-500 bg-slate-200 inline-block px-2 py-0.5 rounded">6 sesiones en total</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modalidad -->
+                        <div class="flex items-start bg-slate-50 p-4 rounded-xl border border-slate-100 hover:border-orange-200 transition">
+                            <div class="bg-orange-100 p-3 rounded-lg text-orange-600 mr-4 shrink-0">
+                                <i class="fa-solid fa-video text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-700">Modalidad</h4>
+                                <p class="text-slate-600 text-sm mt-1">
+                                    100% Virtual vía <strong>GOOGLE MEET</strong>.<br>
+                                    <span class="text-xs">Clases en vivo + Material digital.</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Inversión -->
+                        <div class="flex items-start bg-slate-50 p-4 rounded-xl border border-slate-100 hover:border-orange-200 transition">
+                            <div class="bg-green-100 p-3 rounded-lg text-green-600 mr-4 shrink-0">
+                                <i class="fa-solid fa-tag text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-700">Inversión</h4>
+                                <p class="text-slate-600 text-sm mt-1 mb-2">
+                                    <strong>Costo General:</strong> S/ 100.00
+                                </p>
+                                <div class="bg-red-50 border border-red-100 p-2 rounded-lg inline-block">
+                                    <p class="text-xs font-bold text-red-600 flex items-center">
+                                        <i class="fa-solid fa-gift mr-1"></i> PROMOCIÓN DUPLA
+                                    </p>
+                                    <p class="text-xs text-slate-600">20% de Dscto. hasta el 31 de Diciembre.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Métodos de Pago -->
+                        <div class="flex items-start bg-slate-50 p-4 rounded-xl border border-slate-100 hover:border-orange-200 transition">
+                            <div class="bg-purple-100 p-3 rounded-lg text-purple-600 mr-4 shrink-0">
+                                <i class="fa-solid fa-wallet text-xl"></i>
+                            </div>
+                            <div class="w-full">
+                                <h4 class="font-bold text-slate-700 mb-2">Cuentas para Pago</h4>
+                                <p class="text-xs font-bold text-slate-800 mb-1">Titular: PAUL GI. ALEGRE AZNARAN</p>
+                                <div class="grid grid-cols-1 gap-1 text-xs text-slate-600 font-mono bg-white p-2 rounded border border-slate-200">
+                                    <div class="flex justify-between"><span>B. NACIÓN:</span> <strong>0478158181</strong></div>
+                                    <div class="flex justify-between text-purple-700 font-bold"><span>PLIN/YAPE:</span> <strong>937267803</strong></div>
+                                </div>
+                                <p class="text-xs text-blue-600 mt-2 flex items-start">
+                                    <i class="fa-solid fa-circle-info mr-1 mt-0.5"></i> 
+                                    <span><strong>Paso 2:</strong> Toma foto o captura del pago y adjúntala en el formulario de inscripción.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Syllabus (Capacities) -->
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6">¿Qué capacidades potenciaremos?</h3>
+                    <div class="space-y-4">
+                        <!-- Capacity 1 -->
+                        <div class="group bg-white border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-orange-500 transition shadow-sm card-hover" onclick="toggleCapacity(1)">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold mr-4 group-hover:bg-orange-100 group-hover:text-orange-600 transition">1</div>
+                                    <h4 class="font-bold text-slate-700">Determina una alternativa de solución</h4>
+                                </div>
+                                <i class="fa-solid fa-chevron-down text-slate-400 group-hover:text-orange-500 transition" id="icon-cap-1"></i>
+                            </div>
+                            <div id="desc-cap-1" class="hidden mt-3 text-slate-600 text-sm pl-14 border-l-2 border-slate-100">
+                                Aprenderás a crear andamios cognitivos para que el estudiante delimite el problema y proponga soluciones viables, no fantasiosas.
+                            </div>
+                        </div>
+
+                        <!-- Capacity 2 -->
+                        <div class="group bg-white border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-orange-500 transition shadow-sm card-hover" onclick="toggleCapacity(2)">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold mr-4 group-hover:bg-orange-100 group-hover:text-orange-600 transition">2</div>
+                                    <h4 class="font-bold text-slate-700">Diseña la alternativa de solución</h4>
+                                </div>
+                                <i class="fa-solid fa-chevron-down text-slate-400 group-hover:text-orange-500 transition" id="icon-cap-2"></i>
+                            </div>
+                            <div id="desc-cap-2" class="hidden mt-3 text-slate-600 text-sm pl-14 border-l-2 border-slate-100">
+                                Técnicas de representación gráfica y selección de materiales. Del dibujo abstracto al plano técnico comprensible.
+                            </div>
+                        </div>
+
+                        <!-- Capacity 3 -->
+                        <div class="group bg-white border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-orange-500 transition shadow-sm card-hover" onclick="toggleCapacity(3)">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold mr-4 group-hover:bg-orange-100 group-hover:text-orange-600 transition">3</div>
+                                    <h4 class="font-bold text-slate-700">Implementa y valida la alternativa</h4>
+                                </div>
+                                <i class="fa-solid fa-chevron-down text-slate-400 group-hover:text-orange-500 transition" id="icon-cap-3"></i>
+                            </div>
+                            <div id="desc-cap-3" class="hidden mt-3 text-slate-600 text-sm pl-14 border-l-2 border-slate-100">
+                                Guía para la construcción física segura y la ejecución de pruebas de funcionamiento rigurosas.
+                            </div>
+                        </div>
+
+                        <!-- Capacity 4 -->
+                        <div class="group bg-white border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-orange-500 transition shadow-sm card-hover" onclick="toggleCapacity(4)">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold mr-4 group-hover:bg-orange-100 group-hover:text-orange-600 transition">4</div>
+                                    <h4 class="font-bold text-slate-700">Evalúa y comunica el funcionamiento</h4>
+                                </div>
+                                <i class="fa-solid fa-chevron-down text-slate-400 group-hover:text-orange-500 transition" id="icon-cap-4"></i>
+                            </div>
+                            <div id="desc-cap-4" class="hidden mt-3 text-slate-600 text-sm pl-14 border-l-2 border-slate-100">
+                                Estrategias para que el estudiante explique científicamente por qué funcionó (o falló) su prototipo.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Section -->
+    <div id="registro" class="py-20 bg-blue-900 text-white relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-orange-500 rounded-full opacity-10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-blue-500 rounded-full opacity-10 blur-3xl"></div>
+
+        <div class="max-w-3xl mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">Construye tu Futuro Docente</h2>
+            <p class="text-blue-200 text-lg mb-8">
+                El acceso a la sala virtual es exclusivo. Sé de los primeros en dominar la metodología de andamiaje para STEM en 2026.
+            </p>
+
+            <div class="bg-white rounded-2xl p-8 shadow-2xl max-w-lg mx-auto text-slate-800 text-center">
+                <i class="fa-solid fa-clipboard-list text-5xl text-blue-900 mb-4"></i>
+                <h3 class="text-2xl font-bold mb-2">Inscripción Oficial</h3>
+                <p class="text-slate-600 mb-6 text-sm">
+                    Para asegurar tu vacante y acceder al descuento, por favor completa tus datos en nuestro formulario oficial.
+                </p>
+                
+                <a href="https://forms.gle/NQg2gnqD1qaz6d8T9" target="_blank" class="block w-full bg-orange-500 text-white font-bold py-4 rounded-lg hover:bg-orange-600 transform hover:scale-[1.02] transition shadow-lg text-center decoration-none">
+                    <i class="fa-brands fa-google mr-2"></i> Llenar Formulario de Inscripción
+                </a>
+            </div>
+
+            <p class="mt-8 text-xs text-blue-200/60 text-center">
+                <i class="fa-solid fa-shield-halved mr-1"></i> Formulario seguro gestionado por Google Forms.
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center mb-6">
+                 <!-- En fondo oscuro, creamos una 'tarjeta' blanca para el logo -->
+                 <div class="bg-white p-2 rounded-lg shadow-lg mr-3 transform -rotate-3 hover:rotate-0 transition duration-300">
+                    <img src="https://drive.google.com/thumbnail?id=1sN1n-CLdrI-hkIw2FQd8lHTPMNDqf9eq&sz=w200" 
+                         alt="Logo Footer" 
+                         class="h-8 w-auto object-contain">
+                 </div>
+                 <span class="font-bold text-slate-300">DOCENTE INNOVADOR</span>
+            </div>
+            <p class="text-sm mb-4">Especialistas en Capacitación Docente para el área STEM.</p>
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="#" class="hover:text-orange-500 transition"><i class="fa-brands fa-facebook text-xl"></i></a>
+                <a href="#" class="hover:text-orange-500 transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                <a href="#" class="hover:text-orange-500 transition"><i class="fa-brands fa-whatsapp text-xl"></i></a>
+            </div>
+            <p class="text-xs text-slate-600">© 2026 Programa de Capacitación Virtual. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/51937267803?text=Hola,%20Profesor%20Paul.%20Quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20taller%20virtual." 
+       target="_blank" 
+       class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group border-2 border-white">
+        <!-- Tooltip que aparece al pasar el mouse -->
+        <span class="absolute right-full mr-4 bg-white text-slate-800 px-3 py-1 rounded-lg text-sm font-bold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden md:block pointer-events-none">
+            ¿Consultas? ¡Escríbeme!
+        </span>
+        <i class="fa-brands fa-whatsapp text-4xl"></i>
+    </a>
+
+    <!-- Modal for Gallery -->
+    <div id="imageModal" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="bg-white rounded-xl max-w-4xl w-full overflow-hidden shadow-2xl relative transform transition-transform duration-300 scale-95" id="modalContent">
+            <button onclick="closeModal()" class="absolute top-4 right-4 bg-black/50 hover:bg-black text-white rounded-full p-2 z-10 transition">
+                <i class="fa-solid fa-times text-xl w-6 h-6 flex items-center justify-center"></i>
+            </button>
+            <div class="grid md:grid-cols-2">
+                <div class="h-64 md:h-96 bg-gray-200">
+                    <img id="modalImage" src="" alt="Detalle" class="w-full h-full object-cover">
+                </div>
+                <div class="p-8 flex flex-col justify-center">
+                    <h3 id="modalTitle" class="text-2xl font-bold text-blue-900 mb-4"></h3>
+                    <p id="modalDesc" class="text-slate-600 mb-6 leading-relaxed"></p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">Metodología</span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-bold">Práctica</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logic -->
+    <script>
+        // --- 0. CONFIGURACIÓN DE IMÁGENES (EDITA AQUI) ---
+        // Pega los enlaces de tus fotos dentro de las comillas ' '
+        const misFotos = {
+            'foto1': {
+                // FOTO GRANDE (Trabajo Colaborativo) - Ya configurada
+                url: 'https://drive.google.com/thumbnail?id=1fAEuyPQ6FDfaSPAoODEijNIw67qY5XYk&sz=w1000', 
+                titulo: 'Trabajo Colaborativo',
+                desc: 'El andamiaje no es solitario. Enseñamos dinámicas de grupo donde cada docente asume un rol (ingeniero, diseñador, comunicador).'
+            },
+            'foto2': {
+                // FOTO SUPERIOR DERECHA (Diseño y Planificación - Foto A)
+                url: 'https://drive.google.com/thumbnail?id=1o_D7XZDiZpi4uwY4Ql1o7bV0dzPy1mAa&sz=w1000', 
+                titulo: 'Diseño y Planificación',
+                desc: 'Antes de cortar material, se debe pensar. Mostramos cómo guiar a los estudiantes en la creación de bocetos técnicos.'
+            },
+            'foto3': {
+                // FOTO CENTRAL DERECHA (Diseño y Planificación - Foto B)
+                // He usado tu segunda foto aquí para completar la visión de "Diseño"
+                url: 'https://drive.google.com/thumbnail?id=1H9a8lBjRoUEJHtAIu01bLRRJz8xVhU1S&sz=w1000', 
+                titulo: 'Detalles Constructivos', 
+                desc: 'Análisis minucioso de las uniones y la estructura antes de la implementación final.'
+            },
+            'foto4': {
+                // FOTO INFERIOR (Prototipo Validado)
+                url: 'https://drive.google.com/thumbnail?id=19kzpTuthumNqzoNIpKOAHr2DHEphzL_t&sz=w1000', 
+                titulo: 'Prototipo Finalizado',
+                desc: 'El objetivo final: un prototipo que funciona. Evaluamos la eficiencia, la estética y la funcionalidad.'
+            }
+        };
+
+        // --- Cargar imágenes al iniciar ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Asigna las URLs a las etiquetas IMG en el HTML automáticamente
+            if(document.getElementById('img-foto1')) document.getElementById('img-foto1').src = misFotos['foto1'].url;
+            if(document.getElementById('img-foto2')) document.getElementById('img-foto2').src = misFotos['foto2'].url;
+            if(document.getElementById('img-foto3')) document.getElementById('img-foto3').src = misFotos['foto3'].url;
+            if(document.getElementById('img-foto4')) document.getElementById('img-foto4').src = misFotos['foto4'].url;
+            
+            // Ya no necesitamos iniciar el gráfico
+            // initChart(); 
+        });
+
+        // --- 1. Navigation Logic ---
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- 2. Syllabus Accordion Logic ---
+        function toggleCapacity(id) {
+            const desc = document.getElementById(`desc-cap-${id}`);
+            const icon = document.getElementById(`icon-cap-${id}`);
+            
+            // Toggle current
+            if (desc.classList.contains('hidden')) {
+                desc.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+                icon.classList.add('text-orange-500');
+            } else {
+                desc.classList.add('hidden');
+                icon.classList.add('fa-chevron-down');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.remove('text-orange-500');
+            }
+        }
+
+        // --- 3. Gallery Modal Logic ---
+        const modal = document.getElementById('imageModal');
+        const modalContent = document.getElementById('modalContent');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+
+        function showImageDetails(key) {
+            const data = misFotos[key]; // Usa los datos de la configuración
+            if(!data) return;
+
+            modalImage.src = data.url;
+            modalTitle.innerText = data.titulo;
+            modalDesc.innerText = data.desc;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // --- 4. Form Handling ---
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('preRegistryForm');
+            const success = document.getElementById('successMessage');
+            form.style.display = 'none';
+            success.classList.remove('hidden');
+        }
+
+        function resetForm() {
+            const form = document.getElementById('preRegistryForm');
+            const success = document.getElementById('successMessage');
+            form.reset();
+            success.classList.add('hidden');
+            form.style.display = 'block';
+        }
+
+        // --- 5. (Eliminado) Chart.js Initialization ---
+        /* La función initChart() y la llamada al script de Chart.js ya no son necesarias */
+    </script>
+</body>
+</html>

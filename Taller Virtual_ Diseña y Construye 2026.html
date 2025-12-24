@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)file:///C:/Users/USER/OneDrive/Documentos/taller.html.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Virtual: Diseña y Construye 2026</title>
+    <script src="./Taller Virtual_ Diseña y Construye 2026_files/saved_resource"></script>
+    <script src="./Taller Virtual_ Diseña y Construye 2026_files/chart.min.js.descarga"></script>
+    <link rel="stylesheet" href="./Taller Virtual_ Diseña y Construye 2026_files/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700;800&family=Open+Sans:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'League Spartan', sans-serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 150px;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(4, 1fr);
+                grid-template-rows: repeat(2, 250px);
+            }
+        }
+
+        .bento-item-large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .bento-item-wide {
+            grid-column: span 2;
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(to right, #F97316, #FB923C);
+        }
+    </style>
+    <!-- Chosen Palette: Blue Deep #1E3A8A, Vibrant Orange #F97316, White/Slate -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: Immediate hook with 2026 Virtual Context.
+         2. Interactive Gallery (Bento): Visual evidence of success.
+         3. Data/Impact Section: Chart.js to justify the methodology scientifically.
+         4. Syllabus Interaction: Accordion/Cards to show the 'Capacities' covered.
+         5. Registration Form: Lead capture.
+         Why: Teachers need to see both the *result* (photos) and the *pedagogical value* (data/syllabus) to buy in.
+    -->
+    <!-- Visualization & Content Choices:
+         - Chart.js Bar Chart: To compare student engagement/success in Traditional vs. Scaffolding methods.
+         - Bento Grid: To display images dynamically without clutter.
+         - Icons: FontAwesome for visual cues (No SVG).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.bottom-4{bottom:1rem}.bottom-6{bottom:1.5rem}.left-0{left:0px}.right-0{right:0px}.right-4{right:1rem}.right-6{right:1.5rem}.right-full{right:100%}.top-0{top:0px}.top-4{top:1rem}.z-10{z-index:10}.z-50{z-index:50}.z-\[100\]{z-index:100}.mx-auto{margin-left:auto;margin-right:auto}.-mb-20{margin-bottom:-5rem}.-ml-20{margin-left:-5rem}.-mr-20{margin-right:-5rem}.-mt-20{margin-top:-5rem}.mb-1{margin-bottom:0.25rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-2{margin-left:0.5rem}.mr-1{margin-right:0.25rem}.mr-2{margin-right:0.5rem}.mr-3{margin-right:0.75rem}.mr-4{margin-right:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-6{height:1.5rem}.h-64{height:16rem}.h-8{height:2rem}.h-80{height:20rem}.h-full{height:100%}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-6{width:1.5rem}.w-80{width:20rem}.w-auto{width:auto}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.shrink-0{flex-shrink:0}.translate-y-4{--tw-translate-y:1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-3{--tw-rotate:-3deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-95{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-12{gap:3rem}.gap-2{gap:0.5rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-x-4 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem * var(--tw-space-x-reverse));margin-left:calc(1rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-blue-700{--tw-border-opacity:1;border-color:rgb(29 78 216 / var(--tw-border-opacity, 1))}.border-red-100{--tw-border-opacity:1;border-color:rgb(254 226 226 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-900{--tw-border-opacity:1;border-color:rgb(15 23 42 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-black\/40{background-color:rgb(0 0 0 / 0.4)}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-black\/90{background-color:rgb(0 0 0 / 0.9)}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-blue-800{--tw-bg-opacity:1;background-color:rgb(30 64 175 / var(--tw-bg-opacity, 1))}.bg-blue-900{--tw-bg-opacity:1;background-color:rgb(30 58 138 / var(--tw-bg-opacity, 1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213 / var(--tw-bg-opacity, 1))}.bg-orange-400{--tw-bg-opacity:1;background-color:rgb(251 146 60 / var(--tw-bg-opacity, 1))}.bg-orange-500{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-\[url\(\'https\:\/\/www\.transparenttextures\.com\/patterns\/cubes\.png\'\)\]{background-image:url('https://www.transparenttextures.com/patterns/cubes.png')}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.from-blue-900\/90{--tw-gradient-from:rgb(30 58 138 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 58 138 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pl-14{padding-left:3.5rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:0.05em}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.text-blue-200\/60{color:rgb(191 219 254 / 0.6)}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94 / var(--tw-text-opacity, 1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74 / var(--tw-text-opacity, 1))}.text-orange-500{--tw-text-opacity:1;color:rgb(249 115 22 / var(--tw-text-opacity, 1))}.text-orange-600{--tw-text-opacity:1;color:rgb(234 88 12 / var(--tw-text-opacity, 1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-10{opacity:0.1}.opacity-100{opacity:1}.opacity-75{opacity:0.75}.mix-blend-multiply{mix-blend-mode:multiply}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-orange-500\/30{--tw-shadow-color:rgb(249 115 22 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.duration-700{transition-duration:700ms}.hover\:rotate-0:hover{--tw-rotate:0deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-\[1\.02\]:hover{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-orange-200:hover{--tw-border-opacity:1;border-color:rgb(254 215 170 / var(--tw-border-opacity, 1))}.hover\:border-orange-500:hover{--tw-border-opacity:1;border-color:rgb(249 115 22 / var(--tw-border-opacity, 1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-800:hover{--tw-bg-opacity:1;background-color:rgb(30 64 175 / var(--tw-bg-opacity, 1))}.hover\:bg-green-600:hover{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.hover\:bg-orange-600:hover{--tw-bg-opacity:1;background-color:rgb(234 88 12 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:text-blue-900:hover{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.hover\:text-orange-500:hover{--tw-text-opacity:1;color:rgb(249 115 22 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-black\/20{background-color:rgb(0 0 0 / 0.2)}.group:hover .group-hover\:bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:text-orange-500{--tw-text-opacity:1;color:rgb(249 115 22 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-orange-600{--tw-text-opacity:1;color:rgb(234 88 12 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 640px){.sm\:block{display:block}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:block{display:block}.md\:h-96{height:24rem}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-6xl{font-size:3.75rem;line-height:1}}@media (min-width: 1024px){.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <!-- LOGO INTEGRADO: Usamos mix-blend-multiply para "ocultar" el fondo blanco del logo -->
+                    <img src="./Taller Virtual_ Diseña y Construye 2026_files/INSIGNIA.png" alt="Logo Docente Innovador" class="h-14 w-auto mr-3 object-contain mix-blend-multiply hover:scale-105 transition-transform duration-300">
+                    
+                    <span class="brand-font text-2xl font-bold text-blue-900 hidden sm:block">DOCENTE<span class="text-orange-500">INNOVADOR</span></span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="file:///C:/Users/USER/OneDrive/Documentos/taller.html.html#galeria" class="text-slate-600 hover:text-blue-900 font-semibold text-sm hidden md:block">Experiencias</a>
+                    <a href="file:///C:/Users/USER/OneDrive/Documentos/taller.html.html#detalles" class="text-slate-600 hover:text-blue-900 font-semibold text-sm hidden md:block">Detalles</a>
+                    <button onclick="window.open(&#39;https://forms.gle/NQg2gnqD1qaz6d8T9&#39;, &#39;_blank&#39;)" class="bg-blue-900 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-blue-800 transition shadow-lg">
+                        Pre-inscribirme
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative bg-blue-900 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url(&#39;https://www.transparenttextures.com/patterns/cubes.png&#39;)]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="text-center">
+                <div class="inline-flex items-center bg-blue-800 rounded-full px-4 py-1 mb-6 border border-blue-700 shadow-sm">
+                    <span class="flex h-2 w-2 relative mr-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
+                    </span>
+                    <span class="text-blue-100 text-xs font-bold tracking-wider uppercase">Nueva Edición Virtual 2026</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight max-w-5xl mx-auto">
+                    CONSTRUYE ANDAMIAJE PARA CADA CAPACIDAD DE LA COMPETENCIA <br>
+                    <span class="text-orange-500">DISEÑA Y CONSTRUYE</span>
+                </h1>
+                
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-blue-100">
+                    Deja de teorizar y comienza a prototipar. Un taller 100% práctico donde aprenderás a guiar a tus estudiantes desde la idea hasta el prototipo funcional, sin importar la distancia.
+                </p>
+
+                <div class="mt-10 flex justify-center gap-4">
+                    <button onclick="scrollToSection(&#39;galeria&#39;)" class="px-8 py-4 border border-white text-white rounded-lg font-bold hover:bg-white hover:text-blue-900 transition flex items-center">
+                        <i class="fa-solid fa-images mr-2"></i> Ver Evidencias
+                    </button>
+                    <button onclick="window.open(&#39;https://forms.gle/NQg2gnqD1qaz6d8T9&#39;, &#39;_blank&#39;)" class="px-8 py-4 bg-orange-500 text-white rounded-lg font-bold hover:bg-orange-600 transition shadow-lg shadow-orange-500/30 flex items-center">
+                        Quiero mi Cupo <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Intro Section -->
+    <div class="bg-white py-12 border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">¿Por qué fallan los proyectos escolares?</h2>
+            <p class="text-slate-600 text-lg">
+                La mayoría de docentes se saltan la etapa crucial: <strong>El Andamiaje</strong>. Sin soportes conceptuales y procedimentales, los estudiantes se frustran. En este aplicativo web exploraremos cómo este taller soluciona ese vacío mediante evidencia visual y datos reales.
+            </p>
+        </div>
+    </div>
+
+    <!-- Bento Grid Gallery Section -->
+    <div id="galeria" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Galería de Experiencias Reales</h2>
+                <p class="text-slate-500 mt-2">Fotos de talleres anteriores. Todo esto ahora adaptado al entorno virtual.</p>
+            </div>
+
+            <!-- Interactive Bento Grid -->
+            <!-- NOTA: Las imágenes ahora se cargan desde el script al final de la página -->
+            <div class="bento-grid">
+                <!-- Large Item -->
+                <div class="bento-item-large relative group overflow-hidden rounded-2xl cursor-pointer shadow-lg" onclick="showImageDetails(&#39;foto1&#39;)">
+                    <img id="img-foto1" src="./Taller Virtual_ Diseña y Construye 2026_files/IMG_20251220_122350.jpg" alt="Trabajo colaborativo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/90 via-transparent to-transparent opacity-100">
+                        <div class="absolute bottom-0 left-0 p-6 text-white">
+                            <span class="bg-orange-500 text-xs font-bold px-2 py-1 rounded mb-2 inline-block">CLAVE DEL ÉXITO</span>
+                            <h3 class="text-2xl font-bold">Trabajo Colaborativo</h3>
+                            <p class="text-sm text-blue-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mt-2">
+                                Docentes diseñando estructuras complejas en equipo. Haz clic para ver detalle.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Small Item 1 -->
+                <div class="relative group overflow-hidden rounded-2xl cursor-pointer shadow-md" onclick="showImageDetails(&#39;foto2&#39;)">
+                    <img id="img-foto2" src="./Taller Virtual_ Diseña y Construye 2026_files/IMG_20251221_194041.jpg" alt="Planos y diseño" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                        <i class="fa-solid fa-pen-ruler text-white text-3xl opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0"></i>
+                    </div>
+                </div>
+
+                <!-- Small Item 2 -->
+                <div class="relative group overflow-hidden rounded-2xl cursor-pointer shadow-md" onclick="showImageDetails(&#39;foto3&#39;)">
+                    <img id="img-foto3" src="./Taller Virtual_ Diseña y Construye 2026_files/IMG_20251221_194137.jpg" alt="Materiales" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                         <i class="fa-solid fa-toolbox text-white text-3xl opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0"></i>
+                    </div>
+                </div>
+
+                <!-- Wide Item -->
+                <div class="bento-item-wide relative group overflow-hidden rounded-2xl cursor-pointer shadow-lg" onclick="showImageDetails(&#39;foto4&#39;)">
+                    <img id="img-foto4" src="./Taller Virtual_ Diseña y Construye 2026_files/IMG_20251220_081134.jpg" alt="Resultado Final" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur px-4 py-2 rounded-lg shadow-sm">
+                        <p class="text-sm font-bold text-blue-900"><i class="fa-solid fa-check-circle text-green-500 mr-1"></i> Prototipo Validado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data & Syllabus Section -->
+    <div id="detalles" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12">
+                
+                <!-- Left: Course Details (Replaces Chart) -->
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6">Detalles del Curso</h3>
+                    <p class="text-slate-600 mb-8 text-sm">
+                        Información oficial para la cohorte de Enero 2026.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <!-- Duración -->
+                        <div class="flex items-start bg-slate-50 p-4 rounded-xl border border-slate-100 hover:border-orange-200 transition">
+                            <div class="bg-blue-100 p-3 rounded-lg text-blue-600 mr-4 shrink-0">
+                                <i class="fa-regular fa-calendar-check text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-700">Inicio y Horario</h4>
+                                <div class="text-slate-600 text-sm mt-1 space-y-1">
+                                    <p><strong class="text-blue-900">Inicio:</strong> 21 de ENERO</p>
+                                    <p><strong>Días:</strong> Lunes, Miércoles y Viernes</p>
+                                    <p><strong>Hora:</strong> 6:00 PM - 8:00 PM</p>
+                                    <p class="text-xs text-slate-500 bg-slate-200 inline-block px-2 py-0.5 rounded">6 sesiones en total</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modalidad -->
+                        <div class="flex items-start bg-slate-50 p-4 rounded-xl border border-slate-100 hover:border-orange-200 transition">
+                            <div class="bg-orange-100 p-3 rounded-lg text-orange-600 mr-4 shrink-0">
+                                <i class="fa-solid fa-video text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-700">Modalidad</h4>
+                                <p class="text-slate-600 text-sm mt-1">
+                                    100% Virtual vía <strong>GOOGLE MEET</strong>.<br>
+                                    <span class="text-xs">Clases en vivo + Material digital.</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Inversión -->
+                        <div class="flex items-start bg-slate-50 p-4 rounded-xl border border-slate-100 hover:border-orange-200 transition">
+                            <div class="bg-green-100 p-3 rounded-lg text-green-600 mr-4 shrink-0">
+                                <i class="fa-solid fa-tag text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-700">Inversión</h4>
+                                <p class="text-slate-600 text-sm mt-1 mb-2">
+                                    <strong>Costo General:</strong> S/ 100.00
+                                </p>
+                                <div class="bg-red-50 border border-red-100 p-2 rounded-lg inline-block">
+                                    <p class="text-xs font-bold text-red-600 flex items-center">
+                                        <i class="fa-solid fa-gift mr-1"></i> PROMOCIÓN DUPLA
+                                    </p>
+                                    <p class="text-xs text-slate-600">20% de Dscto. hasta el 31 de Diciembre.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Métodos de Pago -->
+                        <div class="flex items-start bg-slate-50 p-4 rounded-xl border border-slate-100 hover:border-orange-200 transition">
+                            <div class="bg-purple-100 p-3 rounded-lg text-purple-600 mr-4 shrink-0">
+                                <i class="fa-solid fa-wallet text-xl"></i>
+                            </div>
+                            <div class="w-full">
+                                <h4 class="font-bold text-slate-700 mb-2">Cuentas para Pago</h4>
+                                <p class="text-xs font-bold text-slate-800 mb-1">Titular: PAUL GI. ALEGRE AZNARAN</p>
+                                <div class="grid grid-cols-1 gap-1 text-xs text-slate-600 font-mono bg-white p-2 rounded border border-slate-200">
+                                    <div class="flex justify-between"><span>B. NACIÓN:</span> <strong>0478158181</strong></div>
+                                    <div class="flex justify-between text-purple-700 font-bold"><span>PLIN/YAPE:</span> <strong>937267803</strong></div>
+                                </div>
+                                <p class="text-xs text-blue-600 mt-2 flex items-start">
+                                    <i class="fa-solid fa-circle-info mr-1 mt-0.5"></i> 
+                                    <span><strong>Paso 2:</strong> Toma foto o captura del pago y adjúntala en el formulario de inscripción.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Syllabus (Capacities) -->
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6">¿Qué capacidades potenciaremos?</h3>
+                    <div class="space-y-4">
+                        <!-- Capacity 1 -->
+                        <div class="group bg-white border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-orange-500 transition shadow-sm card-hover" onclick="toggleCapacity(1)">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold mr-4 group-hover:bg-orange-100 group-hover:text-orange-600 transition">1</div>
+                                    <h4 class="font-bold text-slate-700">Determina una alternativa de solución</h4>
+                                </div>
+                                <i class="fa-solid fa-chevron-down text-slate-400 group-hover:text-orange-500 transition" id="icon-cap-1"></i>
+                            </div>
+                            <div id="desc-cap-1" class="hidden mt-3 text-slate-600 text-sm pl-14 border-l-2 border-slate-100">
+                                Aprenderás a crear andamios cognitivos para que el estudiante delimite el problema y proponga soluciones viables, no fantasiosas.
+                            </div>
+                        </div>
+
+                        <!-- Capacity 2 -->
+                        <div class="group bg-white border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-orange-500 transition shadow-sm card-hover" onclick="toggleCapacity(2)">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold mr-4 group-hover:bg-orange-100 group-hover:text-orange-600 transition">2</div>
+                                    <h4 class="font-bold text-slate-700">Diseña la alternativa de solución</h4>
+                                </div>
+                                <i class="fa-solid fa-chevron-down text-slate-400 group-hover:text-orange-500 transition" id="icon-cap-2"></i>
+                            </div>
+                            <div id="desc-cap-2" class="hidden mt-3 text-slate-600 text-sm pl-14 border-l-2 border-slate-100">
+                                Técnicas de representación gráfica y selección de materiales. Del dibujo abstracto al plano técnico comprensible.
+                            </div>
+                        </div>
+
+                        <!-- Capacity 3 -->
+                        <div class="group bg-white border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-orange-500 transition shadow-sm card-hover" onclick="toggleCapacity(3)">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold mr-4 group-hover:bg-orange-100 group-hover:text-orange-600 transition">3</div>
+                                    <h4 class="font-bold text-slate-700">Implementa y valida la alternativa</h4>
+                                </div>
+                                <i class="fa-solid fa-chevron-down text-slate-400 group-hover:text-orange-500 transition" id="icon-cap-3"></i>
+                            </div>
+                            <div id="desc-cap-3" class="hidden mt-3 text-slate-600 text-sm pl-14 border-l-2 border-slate-100">
+                                Guía para la construcción física segura y la ejecución de pruebas de funcionamiento rigurosas.
+                            </div>
+                        </div>
+
+                        <!-- Capacity 4 -->
+                        <div class="group bg-white border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-orange-500 transition shadow-sm card-hover" onclick="toggleCapacity(4)">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold mr-4 group-hover:bg-orange-100 group-hover:text-orange-600 transition">4</div>
+                                    <h4 class="font-bold text-slate-700">Evalúa y comunica el funcionamiento</h4>
+                                </div>
+                                <i class="fa-solid fa-chevron-down text-slate-400 group-hover:text-orange-500 transition" id="icon-cap-4"></i>
+                            </div>
+                            <div id="desc-cap-4" class="hidden mt-3 text-slate-600 text-sm pl-14 border-l-2 border-slate-100">
+                                Estrategias para que el estudiante explique científicamente por qué funcionó (o falló) su prototipo.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Section -->
+    <div id="registro" class="py-20 bg-blue-900 text-white relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-orange-500 rounded-full opacity-10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-blue-500 rounded-full opacity-10 blur-3xl"></div>
+
+        <div class="max-w-3xl mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">Construye tu Futuro Docente</h2>
+            <p class="text-blue-200 text-lg mb-8">
+                El acceso a la sala virtual es exclusivo. Sé de los primeros en dominar la metodología de andamiaje para STEM en 2026.
+            </p>
+
+            <div class="bg-white rounded-2xl p-8 shadow-2xl max-w-lg mx-auto text-slate-800 text-center">
+                <i class="fa-solid fa-clipboard-list text-5xl text-blue-900 mb-4"></i>
+                <h3 class="text-2xl font-bold mb-2">Inscripción Oficial</h3>
+                <p class="text-slate-600 mb-6 text-sm">
+                    Para asegurar tu vacante y acceder al descuento, por favor completa tus datos en nuestro formulario oficial.
+                </p>
+                
+                <a href="https://forms.gle/NQg2gnqD1qaz6d8T9" target="_blank" class="block w-full bg-orange-500 text-white font-bold py-4 rounded-lg hover:bg-orange-600 transform hover:scale-[1.02] transition shadow-lg text-center decoration-none">
+                    <i class="fa-brands fa-google mr-2"></i> Llenar Formulario de Inscripción
+                </a>
+            </div>
+
+            <p class="mt-8 text-xs text-blue-200/60 text-center">
+                <i class="fa-solid fa-shield-halved mr-1"></i> Formulario seguro gestionado por Google Forms.
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center mb-6">
+                 <!-- En fondo oscuro, creamos una 'tarjeta' blanca para el logo -->
+                 <div class="bg-white p-2 rounded-lg shadow-lg mr-3 transform -rotate-3 hover:rotate-0 transition duration-300">
+                    <img src="./Taller Virtual_ Diseña y Construye 2026_files/INSIGNIA(1).png" alt="Logo Footer" class="h-8 w-auto object-contain">
+                 </div>
+                 <span class="font-bold text-slate-300">DOCENTE INNOVADOR</span>
+            </div>
+            <p class="text-sm mb-4">Especialistas en Capacitación Docente para el área STEM.</p>
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="file:///C:/Users/USER/OneDrive/Documentos/taller.html.html#" class="hover:text-orange-500 transition"><i class="fa-brands fa-facebook text-xl"></i></a>
+                <a href="file:///C:/Users/USER/OneDrive/Documentos/taller.html.html#" class="hover:text-orange-500 transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                <a href="file:///C:/Users/USER/OneDrive/Documentos/taller.html.html#" class="hover:text-orange-500 transition"><i class="fa-brands fa-whatsapp text-xl"></i></a>
+            </div>
+            <p class="text-xs text-slate-600">© 2026 Programa de Capacitación Virtual. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/51937267803?text=Hola,%20Profesor%20Paul.%20Quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20taller%20virtual." target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group border-2 border-white">
+        <!-- Tooltip que aparece al pasar el mouse -->
+        <span class="absolute right-full mr-4 bg-white text-slate-800 px-3 py-1 rounded-lg text-sm font-bold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden md:block pointer-events-none">
+            ¿Consultas? ¡Escríbeme!
+        </span>
+        <i class="fa-brands fa-whatsapp text-4xl"></i>
+    </a>
+
+    <!-- Modal for Gallery -->
+    <div id="imageModal" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="bg-white rounded-xl max-w-4xl w-full overflow-hidden shadow-2xl relative transform transition-transform duration-300 scale-95" id="modalContent">
+            <button onclick="closeModal()" class="absolute top-4 right-4 bg-black/50 hover:bg-black text-white rounded-full p-2 z-10 transition">
+                <i class="fa-solid fa-times text-xl w-6 h-6 flex items-center justify-center"></i>
+            </button>
+            <div class="grid md:grid-cols-2">
+                <div class="h-64 md:h-96 bg-gray-200">
+                    <img id="modalImage" src="file:///C:/Users/USER/OneDrive/Documentos/taller.html.html" alt="Detalle" class="w-full h-full object-cover">
+                </div>
+                <div class="p-8 flex flex-col justify-center">
+                    <h3 id="modalTitle" class="text-2xl font-bold text-blue-900 mb-4"></h3>
+                    <p id="modalDesc" class="text-slate-600 mb-6 leading-relaxed"></p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">Metodología</span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-bold">Práctica</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logic -->
+    <script>
+        // --- 0. CONFIGURACIÓN DE IMÁGENES (EDITA AQUI) ---
+        // Pega los enlaces de tus fotos dentro de las comillas ' '
+        const misFotos = {
+            'foto1': {
+                // FOTO GRANDE (Trabajo Colaborativo) - Ya configurada
+                url: 'https://drive.google.com/thumbnail?id=1fAEuyPQ6FDfaSPAoODEijNIw67qY5XYk&sz=w1000', 
+                titulo: 'Trabajo Colaborativo',
+                desc: 'El andamiaje no es solitario. Enseñamos dinámicas de grupo donde cada docente asume un rol (ingeniero, diseñador, comunicador).'
+            },
+            'foto2': {
+                // FOTO SUPERIOR DERECHA (Diseño y Planificación - Foto A)
+                url: 'https://drive.google.com/thumbnail?id=1o_D7XZDiZpi4uwY4Ql1o7bV0dzPy1mAa&sz=w1000', 
+                titulo: 'Diseño y Planificación',
+                desc: 'Antes de cortar material, se debe pensar. Mostramos cómo guiar a los estudiantes en la creación de bocetos técnicos.'
+            },
+            'foto3': {
+                // FOTO CENTRAL DERECHA (Diseño y Planificación - Foto B)
+                // He usado tu segunda foto aquí para completar la visión de "Diseño"
+                url: 'https://drive.google.com/thumbnail?id=1H9a8lBjRoUEJHtAIu01bLRRJz8xVhU1S&sz=w1000', 
+                titulo: 'Detalles Constructivos', 
+                desc: 'Análisis minucioso de las uniones y la estructura antes de la implementación final.'
+            },
+            'foto4': {
+                // FOTO INFERIOR (Prototipo Validado)
+                url: 'https://drive.google.com/thumbnail?id=19kzpTuthumNqzoNIpKOAHr2DHEphzL_t&sz=w1000', 
+                titulo: 'Prototipo Finalizado',
+                desc: 'El objetivo final: un prototipo que funciona. Evaluamos la eficiencia, la estética y la funcionalidad.'
+            }
+        };
+
+        // --- Cargar imágenes al iniciar ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Asigna las URLs a las etiquetas IMG en el HTML automáticamente
+            if(document.getElementById('img-foto1')) document.getElementById('img-foto1').src = misFotos['foto1'].url;
+            if(document.getElementById('img-foto2')) document.getElementById('img-foto2').src = misFotos['foto2'].url;
+            if(document.getElementById('img-foto3')) document.getElementById('img-foto3').src = misFotos['foto3'].url;
+            if(document.getElementById('img-foto4')) document.getElementById('img-foto4').src = misFotos['foto4'].url;
+            
+            // Ya no necesitamos iniciar el gráfico
+            // initChart(); 
+        });
+
+        // --- 1. Navigation Logic ---
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- 2. Syllabus Accordion Logic ---
+        function toggleCapacity(id) {
+            const desc = document.getElementById(`desc-cap-${id}`);
+            const icon = document.getElementById(`icon-cap-${id}`);
+            
+            // Toggle current
+            if (desc.classList.contains('hidden')) {
+                desc.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+                icon.classList.add('text-orange-500');
+            } else {
+                desc.classList.add('hidden');
+                icon.classList.add('fa-chevron-down');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.remove('text-orange-500');
+            }
+        }
+
+        // --- 3. Gallery Modal Logic ---
+        const modal = document.getElementById('imageModal');
+        const modalContent = document.getElementById('modalContent');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+
+        function showImageDetails(key) {
+            const data = misFotos[key]; // Usa los datos de la configuración
+            if(!data) return;
+
+            modalImage.src = data.url;
+            modalTitle.innerText = data.titulo;
+            modalDesc.innerText = data.desc;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // --- 4. Form Handling ---
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('preRegistryForm');
+            const success = document.getElementById('successMessage');
+            form.style.display = 'none';
+            success.classList.remove('hidden');
+        }
+
+        function resetForm() {
+            const form = document.getElementById('preRegistryForm');
+            const success = document.getElementById('successMessage');
+            form.reset();
+            success.classList.add('hidden');
+            form.style.display = 'block';
+        }
+
+        // --- 5. (Eliminado) Chart.js Initialization ---
+        /* La función initChart() y la llamada al script de Chart.js ya no son necesarias */
+    </script>
+
+</body></html>
